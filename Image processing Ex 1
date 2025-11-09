@@ -1,0 +1,29 @@
+# Example 1_ Histogram Equalization and Visualization using OpenCV and Matplotlib
+
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Load image in grayscale
+# the 0 is a flag that tells OpenCV how to read the image.
+img = cv2.imread("C:\\Users\\Eltaeib\\Pictures\\Fruits.jpg", 0)
+
+# Calculate histogram
+hist = cv2.calcHist([img], [0], None, [256], [0, 256])
+
+# Plot histogram
+plt.figure(figsize=(6,4))
+plt.title("Grayscale Histogram")
+plt.xlabel("Pixel Intensity (0-255)")
+plt.ylabel("Frequency")
+plt.plot(hist)
+plt.show()
+
+# Apply Histogram Equalization
+equalized = cv2.equalizeHist(img)
+
+# Show before and after
+cv2.imshow("Original", img)
+cv2.imshow("Equalized", equalized)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
