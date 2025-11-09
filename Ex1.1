@@ -1,0 +1,52 @@
+
+# Import the OpenCV library, which is used for computer vision tasks like reading images.
+import cv2
+
+# Import the pyplot module from the matplotlib library, which is used for plotting graphs like the histogram.
+import matplotlib.pyplot as plt
+
+# Load an image from the specified file path ("C:\\Users\\Eltaeib\\Pictures\\Fruits.jpg").
+# The '0' argument specifies that the image should be loaded in grayscale (black and white).
+img = cv2.imread("C:\\Users\\Eltaeib\\Pictures\\Fruits.jpg", 0)
+
+# Calculate the histogram for the loaded grayscale image.
+# [img]: The source image.
+# [0]: The channel index (0 for grayscale since it only has one channel).
+# None: An optional mask (not used here).
+# [256]: The number of bins (buckets) for the histogram (one for each pixel value from 0 to 255).
+# [0, 256]: The range of pixel values (0 up to, but not including, 256).
+hist = cv2.calcHist([img], [0], None, [256], [0, 256])
+
+# Create a new figure (window) for the plot with a specific size (6 inches wide by 4 inches tall).
+plt.figure(figsize=(6,4))
+
+# Set the title of the plot to "Grayscale Histogram".
+plt.title("Grayscale Histogram")
+
+# Set the label for the x-axis to "Pixel Intensity (0-255)".
+plt.xlabel("Pixel Intensity (0-255)")
+
+# Set the label for the y-axis to "Frequency".
+plt.ylabel("Frequency")
+
+# Plot the calculated histogram data (hist) as a line graph.
+plt.plot(hist)
+
+# Display the plot on the screen.
+plt.show()
+
+# Apply Histogram Equalization to the original grayscale image.
+# This process spreads out the most frequent pixel intensity values to enhance contrast.
+equalized = cv2.equalizeHist(img)
+
+# Display the original grayscale image in a window titled "Original".
+cv2.imshow("Original", img)
+
+# Display the new, contrast-enhanced image in a window titled "Equalized".
+cv2.imshow("Equalized", equalized)
+
+# Wait indefinitely for a key press. This keeps the image windows open until you press any key.
+cv2.waitKey(0)
+
+# Close all the windows created by OpenCV.
+cv2.destroyAllWindows()
